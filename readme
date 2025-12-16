@@ -1,0 +1,36 @@
+********************************👁️ AI Vision Analyst*******************************************
+AI Vision Analyst is a smart web application that allows you to upload an image and ask questions about it. Powered by Google's Gemini 2.5 Flash (a very fast and capable AI model), this tool can solve math problems from photos, describe scenes, extract text, or analyze objects—all through a beautiful, modern interface.
+
+*********************************🚀 Key Features**************************************************
+Image Analysis: Upload any PNG, JPG, or JPEG image.
+
+Interactive Q&A: Ask specific questions like "Solve this equation" or "What ingredients are in this food?"
+
+Math Support: Automatically renders complex mathematical formulas beautifully using MathJax.
+
+Modern Design: Features a "Glassmorphism" UI (frosted glass look) with smooth animations and gradients.
+
+Fast AI: Built on LangChain and Gemini 2.5 Flash for near-instant responses.
+
+
+***************************🛠️ How It Works*******************************************
+Here is the simple flow of how the application processes your request:
+
+1. The User Interface (Frontend)
+You open the website and see a clean, purple-themed glass card.
+
+Step A: You click the file input to select an image from your computer.
+
+Step B: (Optional) You type a question. If you leave this blank, the AI will simply describe what it sees.
+
+Step C: You click the "✨ Analyze Now" button.
+
+2. Behind the Scenes (Backend)
+Image Processing: The Python app (Flask) takes your image, saves it securely, and converts it into a special text format (Base64) that the AI can read.
+
+AI Communication: The app uses LangChain to send both your image and your question to Google's Gemini API.
+
+Thinking: Gemini analyzes the visual data and generates a text response.
+
+3. The ResultThe app receives the answer and sends it back to your screen.It uses Markdown to make the text look good (bolding, lists).If the AI found a math problem, MathJax turns the raw symbols into proper mathematical notation (like $\frac{a}{b}$).
+

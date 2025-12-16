@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Vision Analyst</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <script>
+        window.MathJax = {
+            tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+    <style>
+        /* --- RESET & BODY --- */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            /* The Cool AI Gradient Background */
+            background: linear-gradient(135deg, #1e0533 0%, #11011f 100%);
+            background-size: cover;
+            color: #333;
+            overflow-y: auto; /* Allow scroll if content gets tall */
+            padding: 20px;
+        }
+
+        /* --- GLASS CONTAINER --- */
+        .container {
+            background: rgba(255, 255, 255, 0.95); /* Slightly transparent white */
+            backdrop-filter: blur(10px); /* The "Frosted Glass" effect */
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            width: 100%;
+            max-width: 700px;
+            animation: slideIn 0.8s ease-out;
+            margin-top: auto; 
+            margin-bottom: auto;
+        }
+        /* Add these new styles */
+
+/* The Red Error Box */
+.error-box {
+    background-color: #ffe6e6;
+    color: #d63031;
+    border: 1px solid #ff7675;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    text-align: center;
+    font-weight: 600;
+    animation: slideIn 0.5s ease-out;
+}
+
+/* The Result Header (Title + Close Button) */
+.result-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 30px;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 10px;
+}
+
+/* The Close Button */
+.close-btn {
+    text-decoration: none;
+    background-color: #ff4757;
+    color: white;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.close-btn:hover {
+    background-color: #ff6b81;
+    transform: scale(1.05);
+}
+
+        /* --- ANIMATION --- */
+        @keyframes slideIn {
+            from { transform: translateY(30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-weight: 600;
+            background: -webkit-linear-gradient(45deg, #6a11cb, #2575fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 2.2rem;
+        }
+
+        /* --- FORM ELEMENTS --- */
+        label {
+            font-weight: 600;
+            color: #444;
+            display: block;
+            margin-bottom: 8px;
+            margin-top: 20px;
+        }
+
+        /* Custom File Input Styling */
+        input[type="file"] {
+            width: 100%;
+            padding: 10px;
+            background: #f0f2f5;
+            border-radius: 8px;
+            border: 1px dashed #ccc;
+            cursor: pointer;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+            font-family: 'Poppins', sans-serif;
+            transition: 0.3s;
+            outline: none;
+        }
+
+        input[type="text"]:focus {
+            border-color: #6a11cb;
+            box-shadow: 0 0 8px rgba(106, 17, 203, 0.2);
+        }
+
+        button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            /* Gradient Button */
+            background: linear-gradient(45deg, #6a11cb, #2575fc);
+            color: white;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(37, 117, 252, 0.4);
+        }
+
+        /* --- IMAGES & RESULTS --- */
+        .image-preview {
+            text-align: center;
+            margin-top: 20px;
+        }
+        
+        .image-preview img {
+            max-width: 100%;
+            max-height: 300px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .result-box {
+            margin-top: 30px;
+            background: #f8f9fa;
+            padding: 25px;
+            border-left: 5px solid #6a11cb;
+            border-radius: 8px;
+            line-height: 1.8;
+            color: #333;
+        }
+
+        .result-box h3 {
+            color: #6a11cb;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* MathJax Scroll Fix */
+        mjx-container { overflow-x: auto; overflow-y: hidden; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>👁️ AI Vision Analyst</h1>
+    
+        {% if error %}
+            <div class="error-box">
+                ⚠️ {{ error }}
+            </div>
+        {% endif %}
+    
+        <form method="POST" enctype="multipart/form-data">
+            <label>1. Upload Image</label>
+            <input type="file" name="file" accept="image/*" required>
+    
+            <label>2. Ask a Question (Optional)</label>
+            <input type="text" name="user_question" placeholder="e.g., Solve this math problem...">
+    
+            <button type="submit">✨ Analyze Now</button>
+        </form>
+    
+        {% if uploaded_image %}
+            <div class="result-header">
+                <h3>Result</h3>
+                <a href="{{ url_for('home') }}" class="close-btn">× Clear</a>
+            </div>
+    
+            <div class="image-preview">
+                <img src="{{ url_for('static', filename='uploads/' + uploaded_image) }}" alt="Uploaded Image">
+            </div>
+    
+            <div id="raw-content" style="display: none;">{{ result }}</div>
+    
+            <div class="result-box">
+                <h3>🤖 AI Analysis</h3>
+                <div id="formatted-content"></div>
+            </div>
+        {% endif %}
+    </div>
+
+    <script>
+        const rawDiv = document.getElementById('raw-content');
+        if (rawDiv) {
+            const rawText = rawDiv.textContent;
+            const htmlContent = marked.parse(rawText);
+            document.getElementById('formatted-content').innerHTML = htmlContent;
+            
+            if (window.MathJax) {
+                MathJax.typesetPromise();
+            }
+        }
+    </script>
+
+</body>
+</html>
